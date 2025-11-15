@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Panel</h2>
+<form method="post" action="{{ url_for('admin.trigger_retrain') }}">
+  <button type="submit" class="btn">Trigger Model Retrain</button>
+</form>
+<hr/>
+<h3>Course Roadmaps</h3>
+{% for c in courses %}
+  <div class="card" style="margin-bottom:10px;">
+    <h4>{{ c.title }} <small>({{ c.domain }})</small></h4>
+    <p>{{ c.description }}</p>
+    <p><strong>Roadmap:</strong> {{ c.roadmap }}</p>
+    <a class="btn" href="{{ url_for('roadmap', domain=c.domain) }}">View Domain Page</a>
+  </div>
+{% endfor %}
+{% endblock %}

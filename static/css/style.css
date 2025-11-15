@@ -1,0 +1,116 @@
+/* static/css/style.css */
+/* Simple modern clean UI to match screenshots */
+
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --primary:#246bff;
+  --accent:#20c997;
+  --muted:#6b7280;
+  --shadow: 0 6px 18px rgba(29,41,76,0.06);
+  --radius:10px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:#123;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 6%;
+  background:linear-gradient(90deg,#0b63ff,#1b9cff);
+  color:white;
+  box-shadow: 0 3px 10px rgba(11,99,255,0.06);
+}
+.nav-brand{
+  font-weight:700;
+  color:white;
+  text-decoration:none;
+  font-size:20px;
+}
+.nav-right a{ color:rgba(255,255,255,0.95); margin-left:16px; text-decoration:none; }
+.nav-right .btn{ background:rgba(255,255,255,0.12); padding:8px 12px; border-radius:6px; color:white; }
+
+.container{
+  max-width:1100px;
+  margin:28px auto;
+  padding:0 20px;
+}
+
+.hero-box{
+  background:linear-gradient(135deg,#fff 0%, #f7f9ff 100%);
+  padding:36px;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  text-align:left;
+}
+.hero-box h1{ margin:0 0 8px; font-size:28px; color:#073e8a;}
+.hero-box p{ color:var(--muted); margin:0 0 16px; }
+
+.btn{
+  display:inline-block;
+  padding:10px 14px;
+  background:var(--primary);
+  color:white;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  border:none;
+  cursor:pointer;
+}
+
+.card{
+  background:var(--card);
+  padding:18px;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  margin-bottom:18px;
+}
+
+/* Forms */
+form{ display:block; max-width:800px; margin-top:10px;}
+label{ display:block; margin:8px 0 6px; font-weight:600; color:#223;}
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #e6eef7;
+  border-radius:8px;
+  background:#fbfeff;
+}
+
+/* Quiz layout */
+.qbox{ margin-bottom:12px; }
+.qbox label{ font-weight:600; color:#0b2b4a; }
+.qbox input[type=number]{ width:120px; }
+
+/* Dashboard / Results */
+.results-box{ display:flex; gap:20px; align-items:flex-start; }
+.top3{ flex:1; }
+.strength-box{ flex:1; }
+
+.rec-row{ display:flex; align-items:center; gap:12px; margin:12px 0; }
+.rec-title{ flex:1; font-weight:700; color:#0c2a4a; }
+.progress-bar{ flex:4; background:#eef4ff; border-radius:999px; height:12px; overflow:hidden; }
+.progress-inner{ height:100%; background:linear-gradient(90deg,var(--primary),#1b9cff); border-radius:999px; }
+
+.rec-pct{ width:70px; text-align:right; color:var(--muted); font-weight:600; }
+
+.results-box .top3 .rec-card{ background:#fff; padding:12px; border-radius:10px; box-shadow:var(--shadow); margin-bottom:12px; }
+
+/* Roadmap */
+.roadmap-box ul{ padding-left:20px; color:#1a2b4d; }
+.roadmap-box li{ margin-bottom:8px; }
+
+/* Small screens */
+@media (max-width:900px){
+  .results-box{ flex-direction:column; }
+  .nav-right{ display:flex; gap:8px; align-items:center; }
+}

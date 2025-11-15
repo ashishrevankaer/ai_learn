@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if c %}
+  <h2>{{ c.domain }} Roadmap</h2>
+
+  <div class="roadmap-box card">
+    <h3>{{ c.title }}</h3>
+    {% if c.description %}
+      <p>{{ c.description }}</p>
+    {% endif %}
+
+    <h3>Step-by-Step Roadmap</h3>
+    <ul>
+      {# c may be a SQLAlchemy object — use .to_dict() safely only if available #}
+      {% set roadmap_list = (c.to_dict().roadmap if c and c.to_dict is defined else (c.roadmap | safe) ) %}
+      {% if roadmap_list %}
+        {# If roadmap_list is a string (raw JSON) try to parse it via safe filter - but safest is to handle in view. #}
+      {% endif %}
+
+      {# Prefer to display using the to_dict() result if possible #}
+      {% if c and c.to_dict is defined %}
+        {% for step in c.to_dict().roadmap %}
+          <li>{{ step }}</li>
+        {% endfor %}
+      {% else %}
+        {# Fallback: try to render roadmap as JSON string or plain text #}
+        {% if c and c.roadmap %}
+          {% set raw = c.roadmap %}
+          {% for step in raw | from_json %}
+            <li>{{ step }}</li>
+          {% endfor %}
+        {% else %}
+          <li>No roadmap steps available for this domain.</li>
+        {% endif %}
+      {% endif %}
+    </ul>
+
+    <h3>Recommended Resources</h3>
+    <ul>
+      {% if c and c.to_dict is defined %}
+        {% for res in c.to_dict().resources %}
+          <li><a target="_blank" href="{{ res.url }}">{{ res.title }}</a> ({{ res.type }})</li>
+        {% endfor %}
+      {% else %}
+        {% if c and c.resources %}
+          {% for res in c.resources | from_json %}
+            <li><a target="_blank" href="{{ res.url }}">{{ res.title }}</a> ({{ res.type }})</li>
+          {% endfor %}
+        {% else %}
+          <li>No resources available.</li>
+        {% endif %}
+      {% endif %}
+    </ul>
+  </div>
+
+{% else %}
+  <h2>Roadmap not found</h2>
+  <p>We couldn't find a roadmap for <strong>{{ requested_domain }}</strong>.</p>
+
+  <div class="card">
+    <p>Here are some available domains you can explore instead:</p>
+    <ul>
+      {% if suggestions %}
+        {% for s in suggestions %}
+          <li><a href="{{ url_for('roadmap', domain=s) }}">{{ s }}</a></li>
+        {% endfor %}
+      {% else %}
+        <li>No suggestions available. Please go to the <a href="{{ url_for('dashboard') }}">dashboard</a>.</li>
+      {% endif %}
+    </ul>
+  </div>
+{% endif %}
+
+{% endblock %}

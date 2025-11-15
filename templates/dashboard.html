@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Welcome, {{ current_user.name }}</h2>
+
+<div class="card">
+    <h3>Your Roadmap Awaits!</h3>
+
+    {% if recs %}
+        <a href="{{ url_for('results') }}" class="btn">View My Recommendations</a>
+    {% else %}
+        <p>You haven’t taken the quiz yet. Take the quiz to generate your personalized roadmap.</p>
+        <a href="{{ url_for('quiz') }}" class="btn">Take Quiz</a>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero-box">
+    <h1>AI-Powered E-Learning Platform</h1>
+    <p>Get personalized learning recommendations based on your skills.</p>
+
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}" class="btn">Go to Dashboard</a>
+    {% else %}
+        <a href="{{ url_for('register') }}" class="btn">Get Started</a>
+    {% endif %}
+</div>
+
+{% endblock %}

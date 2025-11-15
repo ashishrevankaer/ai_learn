@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Your Top 3 Recommendations</h2>
+
+<div class="results-box">
+
+    <div class="top3">
+        <h3>Top 3 Domains</h3>
+        <div id="top3"></div>
+    </div>
+
+    <div class="strength-box">
+        <h3>Your Strengths Analysis</h3>
+        <canvas id="radarChart" width="400" height="400"></canvas>
+    </div>
+
+</div>
+
+<script>
+    window.__REC__ = {{ recs|tojson }};
+    window.__STRENGTHS__ = {{ strengths|tojson }};
+</script>
+
+<div class="roadmap-links">
+    <h3>View Roadmaps</h3>
+    {% for r in recs %}
+        <a class="btn" href="/roadmap/{{ r[0] }}">View {{ r[0] }} Roadmap</a>
+    {% endfor %}
+</div>
+
+{% endblock %}
